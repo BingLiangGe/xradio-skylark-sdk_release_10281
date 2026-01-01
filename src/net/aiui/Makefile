@@ -1,0 +1,30 @@
+#
+# Rules for building library
+#
+
+# ----------------------------------------------------------------------------
+# common rules
+# ----------------------------------------------------------------------------
+ROOT_PATH := ../../..
+
+include $(ROOT_PATH)/gcc.mk
+
+# ----------------------------------------------------------------------------
+# library and objects
+# ----------------------------------------------------------------------------
+LIBS := libaiui.a
+
+DIRS := $(shell find ./ -type d | grep -v programs)
+
+SRCS := $(sort $(basename $(foreach dir,$(DIRS),$(wildcard $(dir)/*.[csS]))))
+
+OBJS := $(addsuffix .o,$(SRCS))
+
+# extra include path
+INCLUDE_PATHS += -I$(ROOT_PATH)/include/net/aiui/inc \
+				 -I$(ROOT_PATH)/include/kernel/os \
+				 -I$(ROOT_PATH)/include/cedarx/os_glue/include \
+				 -I$(ROOT_PATH)/include/net/lwip-2.0.3/lwip/ 
+				 
+# library make rules
+include $(LIB_MAKE_RULES)

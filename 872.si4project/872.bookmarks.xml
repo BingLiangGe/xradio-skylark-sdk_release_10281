@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SourceInsightBookmarks
+	AppVer="4.00.0084"
+	AppVerMinReader="4.00.0009"
+	>
+	<Bookmarks>
+		<Mark
+			Name="0884426504849051603202"
+			Comment="publish_set_msg"
+			File="project\user_app\user_mqtt\mqtt_set.c"
+			Line="158"
+			Column="5"
+			Symbol="char"
+			SymbolInstance="5"
+			SymbolType="Type Definition"
+			LineOffset="25"
+			/>
+	</Bookmarks>
+</SourceInsightBookmarks>

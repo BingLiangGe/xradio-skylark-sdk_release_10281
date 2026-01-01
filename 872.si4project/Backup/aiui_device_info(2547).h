@@ -1,0 +1,62 @@
+#ifndef __AIUI_DEVICE_INFO_H__
+#define __AIUI_DEVICE_INFO_H__
+
+//Jeff update 
+#if 1
+extern char *gateway_get_device_id(void);
+static inline const char *aiui_get_auth_id()
+{
+    uint8_t index=0;
+	uint8_t len = strlen(gateway_get_device_id());
+	char  *dev_auth_id=NULL;
+	
+	dev_auth_id = (char *)malloc(sizeof(char)*33);
+    memcpy(dev_auth_id,gateway_get_device_id(),len);
+	for(index = len; index < 32 ; index++)
+	{
+		dev_auth_id[index]= 54;
+	}
+	dev_auth_id[32]='\0';
+    return dev_auth_id;
+
+}
+#else
+//Jeff update 
+extern char *gateway_get_device_id(void);
+static inline const char *aiui_get_auth_id()
+{
+    uint8_t index=0;
+	uint8_t len = strlen(gateway_get_device_id());
+	char  dev_auth_id[36]={0};
+	
+    memcpy(dev_auth_id,gateway_get_device_id(),len);
+	for(index = len; index < 32 ; index++)
+	{
+		dev_auth_id[index]= 48;
+	}
+    return dev_auth_id;
+
+}
+#endif
+
+/**
+    以下宏在应用上线之前，需要替换成自己的相关信息
+*/
+// appid appkey:在aiui.xfyun.cn  我的应用->应用信息中查询
+#define AIUI_APP_ID  "f8ab94dd"//7e90d63e"//
+#define AIUI_APP_KEY "9cabc6200ddbb2cfab9678ef7d2e1e6f"//f9ac9848c9ffce81118ac1bcc803e58f"//
+
+// accountkey namespace: 在技能工作室->我的实体->动态密钥中查询
+#define AIUI_ACCOUNT_KEY "8b2282b94b9944d69a5b3cd2a408659b"
+#define AIUI_NAMESPACE   "OS11933239097"
+
+// authid: 用户唯一ID（32位字符串，包括英文小写字母与数字，开发者需保证该值与终端用户一一对应）
+#define AIUI_AUTH_ID aiui_get_auth_id()//"20230313103743687610268850630656"//get_actual_userId()///"7089f5000e5b00000000000000000000"//"20230112104418665868653421441024"//
+
+//音频采样率
+#define AIUI_AUDIO_SAMPLE 16000
+
+// 如果是是按键开启录音，抬起停止录音模式，注释此宏.
+//#define AIUI_OPEN_VAD
+
+#endif    // __AIUI_DEVICE_INFO_H__

@@ -1,0 +1,5 @@
+---- display_number Matches (4 in 3 files) ----
+signalset_msg_parse in mqtt_signal_set.c (project\user_app\user_mqtt) : 				display_number( airTemp );
+user_display.c (project\user_app\user_display) line 176 : void display_number(uint8_t snum)
+display_init in user_display.c (project\user_app\user_display) : 	//display_number(20);
+user_display.h (project\user_app\user_display) line 25 : void display_number(uint8_t snum);
